@@ -1,0 +1,31 @@
+name: exported-behavior
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg and package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+      - name: Prove export metadata and bounded worker behavior
+        run: |
+          python -m pytest -q \
+            tests/test_export_metadata.py \
+            tests/unit/test_processor_worker.py \
+            tests/test_exported_integration.py
+      - name: Run standalone reference demo
+        run: python demo/run_demo.py
