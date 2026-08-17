@@ -1,8 +1,8 @@
 {
-  "canonical_commit": "a447a5aba94b239d9bb6682c930df16084f1d1af",
+  "canonical_commit": "b896509469ba520875b5b61d331baf4cb50213a4",
   "canonical_repository": "Seemorghdev/edge-evidence-platform",
   "component": "processor-worker",
-  "content_tree_sha256": "8c9c911af33919531239b0ba0e5aaa2a7e3eee881211f5fe387816c3c5519970",
+  "content_tree_sha256": "de1c04d0c69850b23ce3df8e58bc86f8b5c516b843a82380bd9282d1d26da761",
   "dependency_closure": [
     "apps/__init__.py",
     "apps/_cli.py",
@@ -18,11 +18,17 @@
     "apps/processor_worker/cli.py",
     "apps/processor_worker/worker.py",
     "packages/__init__.py",
+    "packages/agent_contracts/__init__.py",
+    "packages/agent_contracts/canonical.py",
+    "packages/agent_contracts/model.py",
+    "packages/agent_contracts/policy.py",
+    "packages/agent_contracts/processor.py",
+    "packages/agent_contracts/replication.py",
     "packages/processing/__init__.py",
     "packages/processing/fingerprint.py"
   ],
   "descriptor": {
-    "git_blob_sha": "b58856f941a880fba59ba305b3c7a68191f9d093",
+    "git_blob_sha": "0338ec41c20b17f0000d4ef4957e19feece04b1f",
     "path": "exports/processor-worker/export.toml"
   },
   "entry_point": "apps.processor_worker.cli:main",
@@ -35,8 +41,8 @@
     {
       "mode": "100644",
       "output_path": ".github/workflows/ci.yml",
-      "sha256": "169274b59765e0deefe97a421deff05c09a1dee15d9d9d324f9d9f573941bd21",
-      "template_git_blob_sha": "398402c2a219067f6cd5e98cd4f5bca7db3cb81a",
+      "sha256": "fe1a4a2cf639c012569fd42b1a4ee5c25f9cfbbac55f40b54b5eab66277007d6",
+      "template_git_blob_sha": "76c57f612c4ec008d616843e93afab2a539ab55f",
       "template_path": "exports/processor-worker/public/.github/workflows/ci.yml"
     },
     {
@@ -49,7 +55,7 @@
     {
       "mode": "100644",
       "output_path": "DEPENDENCY_BOUNDARY.md",
-      "sha256": "3e1972b7e433f622dfa09510d8fc67e3a721439da22b3e74b1595b9fead12c2b",
+      "sha256": "31dc563c499720694070178a60e413740cca873ea7674533243cb6ee63d7fc12",
       "template_git_blob_sha": "",
       "template_path": "<generated>"
     },
@@ -63,37 +69,93 @@
     {
       "mode": "100644",
       "output_path": "README.md",
-      "sha256": "a948e884a6cef112b0ba5c132a9e2aa58e970395c56674cc09dd95b65f827f22",
-      "template_git_blob_sha": "20eabb61485059b13a6c5f8d5ad7ac97f840cddb",
+      "sha256": "44e86b6e83eab8dd24a9d993d6fad069d4c156c615ce90f4927a2ce29e8a184c",
+      "template_git_blob_sha": "f8d6e0afb00673e532f34d726a4d4103a97c230b",
       "template_path": "exports/processor-worker/public/README.md"
     },
     {
       "mode": "100644",
+      "output_path": "apps/processor_worker/provenance.py",
+      "sha256": "c2ac10ff5c0325655d19f07d28214d944eeb62e03715f9f2b0d03d738d748e55",
+      "template_git_blob_sha": "8cb6b7735f09f20dd4356b1cd062ea7208e4adc2",
+      "template_path": "apps/processor_worker/provenance.py"
+    },
+    {
+      "mode": "100644",
       "output_path": "demo/run_demo.py",
-      "sha256": "ca4a8524d96c9e2c5e40d4945b0dd6304442462d353b4da2683c034608e6aa52",
-      "template_git_blob_sha": "fda3628e26c10203851b65e1a468f4b6505f8152",
+      "sha256": "48faf4581b9fbba3f18a97bd6ef29a13c7cde3cccd54f9b1363c045eae5c127e",
+      "template_git_blob_sha": "f76b58559b366438d76c9305ec7568c9ba7734a3",
       "template_path": "exports/processor-worker/public/demo/run_demo.py"
     },
     {
       "mode": "100644",
+      "output_path": "demo/run_pilot_demo.py",
+      "sha256": "b8666833e02e0b297ffafb32615b6ae81d6b04242479cd24baecd08534af0cff",
+      "template_git_blob_sha": "078a2a4189efc3d51c7bb8eb7cfeecf6fd82c9ce",
+      "template_path": "exports/processor-worker/public/demo/run_pilot_demo.py"
+    },
+    {
+      "mode": "100644",
+      "output_path": "optional/processor-pilot/apps/processor_pilot/__init__.py",
+      "sha256": "9997fce462c9de1a556e5cb2db2d78655b686e6540e99c1047e7b18f591df268",
+      "template_git_blob_sha": "b39db7bd055e31075a972f96e7e6642f028ac2a1",
+      "template_path": "apps/processor_pilot/__init__.py"
+    },
+    {
+      "mode": "100644",
+      "output_path": "optional/processor-pilot/apps/processor_pilot/cli.py",
+      "sha256": "967b9c35ea97700f52be138a037fbacbb856189b076d92568aa17e3b3218fcc8",
+      "template_git_blob_sha": "2bca67433a676405411c495a2cb3f786f6d0ca64",
+      "template_path": "apps/processor_pilot/cli.py"
+    },
+    {
+      "mode": "100644",
+      "output_path": "optional/processor-pilot/apps/processor_pilot/pilot.py",
+      "sha256": "5e9df98adab21d18bc113734025be3e74129344ae4cb3ce5bf82273a1a365167",
+      "template_git_blob_sha": "0ef299563e642828d58618199dfef436d8f5ca1c",
+      "template_path": "apps/processor_pilot/pilot.py"
+    },
+    {
+      "mode": "100644",
+      "output_path": "optional/processor-pilot/pyproject.toml",
+      "sha256": "e98f228c030d5b7b833b9813e4abda1ad1391edbb23ed4cbed1db8ff46a54df7",
+      "template_git_blob_sha": "8441b8baa30f9e2e9ff70284884765307c4184c3",
+      "template_path": "exports/processor-worker/public/optional/processor-pilot/pyproject.toml"
+    },
+    {
+      "mode": "100644",
       "output_path": "pyproject.toml",
-      "sha256": "9187d4c750e763fdd1878bbe7c2c70ecf7083d471fd91a69d2f48ac36c7821cf",
-      "template_git_blob_sha": "af074138a00202249a6aa34b28a2f2ade814b7ad",
+      "sha256": "be5d6bda599c417bcd2b2cf9985e2ac060d315fbdea2226fdc9bb8837cd371ef",
+      "template_git_blob_sha": "54963332b369a0f1e32049109b3984a78c47c4fd",
       "template_path": "exports/processor-worker/public/pyproject.toml"
     },
     {
       "mode": "100644",
+      "output_path": "tests/test_agent_contracts.py",
+      "sha256": "d7de36ded01ad269b94e19212370d2750769276ddfe0411ad5b30507098fcb28",
+      "template_git_blob_sha": "6378ded05b0500083386c96723bca8b5d82c6f66",
+      "template_path": "exports/processor-worker/public/tests/test_agent_contracts.py"
+    },
+    {
+      "mode": "100644",
       "output_path": "tests/test_export_metadata.py",
-      "sha256": "ba82791d809931ca8b98edbd1d4df4f4d7447d7c1bf6f37a7bfa8d8ae46ead51",
-      "template_git_blob_sha": "1412817cfdc74f8cefda4cdf3bea61aa10cc6f7d",
+      "sha256": "9a66b37c5b7a0384d3d53df73937f767c2ab06684f68de37bdea37c0d908cac5",
+      "template_git_blob_sha": "a017ee4b51c452c3d3e7f465f2990a610891e59a",
       "template_path": "exports/processor-worker/public/tests/test_export_metadata.py"
     },
     {
       "mode": "100644",
       "output_path": "tests/test_exported_integration.py",
-      "sha256": "39de04100107606360a3b9db8f36b4a6e793e954160c659221dfe4034e5c4758",
-      "template_git_blob_sha": "d570ae3a2d7f917c4f240169b1fbb96f6cc5beff",
+      "sha256": "01fa420990278624bf8f2f174fe36fc089c3b74d94d458f8504ae813c4f7aae5",
+      "template_git_blob_sha": "4e5eb4b91980cc9829a4670c1e607b4ae28c5e07",
       "template_path": "exports/processor-worker/public/tests/test_exported_integration.py"
+    },
+    {
+      "mode": "100644",
+      "output_path": "tests/test_processor_pilot_contract.py",
+      "sha256": "e628c2b087313dd5f4bb26380bc2cf876436bd7da464ead4bf988e604f9b776c",
+      "template_git_blob_sha": "e353c483f65ebd0615f225ceaa6d205933e1b830",
+      "template_path": "exports/processor-worker/public/tests/test_processor_pilot_contract.py"
     }
   ],
   "projected_files": [
@@ -128,7 +190,7 @@
       "source_path": "apps/edge_agent/lock.py"
     },
     {
-      "git_blob_sha": "dc42c926e8ab2727d39bf5d7694828ba9aaf4472",
+      "git_blob_sha": "31bc3a9a03fb123d29569f4fffac16ec5f3e4667",
       "mode": "100644",
       "output_path": "apps/edge_agent/migration_history.py",
       "source_path": "apps/edge_agent/migration_history.py"
@@ -182,16 +244,58 @@
       "source_path": "packages/__init__.py"
     },
     {
+      "git_blob_sha": "f38edf17b4f1b3d4af3cd9adc9bd89720bbdef90",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/__init__.py",
+      "source_path": "packages/agent_contracts/__init__.py"
+    },
+    {
+      "git_blob_sha": "4d2484eb35c1aaf35dc4ccb6db1c1af13eb99237",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/canonical.py",
+      "source_path": "packages/agent_contracts/canonical.py"
+    },
+    {
+      "git_blob_sha": "afec5270f339e8d7dff5b859378381244e1dd531",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/model.py",
+      "source_path": "packages/agent_contracts/model.py"
+    },
+    {
+      "git_blob_sha": "c12e6c1cfe1f36cc94d69ce5423ee2344ee145d3",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/policy.py",
+      "source_path": "packages/agent_contracts/policy.py"
+    },
+    {
+      "git_blob_sha": "38d3c56dac41b110dc171916ac4d36f823bae184",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/processor.py",
+      "source_path": "packages/agent_contracts/processor.py"
+    },
+    {
+      "git_blob_sha": "83b9f4440fba9cc13c24905e8919b8fd8ecdefb8",
+      "mode": "100644",
+      "output_path": "packages/agent_contracts/replication.py",
+      "source_path": "packages/agent_contracts/replication.py"
+    },
+    {
       "git_blob_sha": "efcebe2c8dcceda7ac5c93126b11cf7f805e689e",
       "mode": "100644",
       "output_path": "packages/database/__init__.py",
       "source_path": "packages/database/__init__.py"
     },
     {
-      "git_blob_sha": "2ff4533d770821771ae34c52014441b61381840c",
+      "git_blob_sha": "6e69d40633ba5ea3b997e91449d466ff321ff74e",
       "mode": "100644",
       "output_path": "packages/database/migrations.py",
       "source_path": "packages/database/migrations.py"
+    },
+    {
+      "git_blob_sha": "451187aa585b321c9ca7c5834c6730ba2cb9d483",
+      "mode": "100644",
+      "output_path": "packages/database/replication_target_migration_v10.py",
+      "source_path": "packages/database/replication_target_migration_v10.py"
     },
     {
       "git_blob_sha": "54460423a65d98b097d7af49ad22a0046fc1c805",
@@ -204,6 +308,12 @@
       "mode": "100644",
       "output_path": "packages/processing/fingerprint.py",
       "source_path": "packages/processing/fingerprint.py"
+    },
+    {
+      "git_blob_sha": "54079a668cbda86fc04fbeeec470b12510e5f95c",
+      "mode": "100644",
+      "output_path": "tests/unit/test_processor_pilot.py",
+      "source_path": "tests/unit/test_processor_pilot.py"
     },
     {
       "git_blob_sha": "aa1e10a8052a77ff94e1b33f6b63880231df83b2",

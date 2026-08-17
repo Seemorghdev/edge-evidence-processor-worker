@@ -1772,6 +1772,9 @@ MIGRATIONS = (
 
 )
 
+from .replication_target_migration_v10 import MIGRATION_V10
+MIGRATIONS = MIGRATIONS + (MIGRATION_V10,)
+
 _CREATE_TRACKING_TABLE = """
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version INTEGER PRIMARY KEY CHECK (version > 0),

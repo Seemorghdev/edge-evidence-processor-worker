@@ -15,17 +15,104 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install ffmpeg and package
+      - name: Install ffmpeg and mandatory worker product
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           python -m pip install -e '.[dev]'
-      - name: Prove export metadata and bounded worker behavior
+      - name: Prove base installation excludes pilot and exposes exact provenance
+        run: |
+          cd /tmp
+          python - <<'PY'
+          import importlib.util
+          import json
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+
+          from apps.processor_worker import provenance
+
+          assert importlib.util.find_spec("apps.processor_pilot") is None
+          assert shutil.which("processor-pilot") is None
+          assert re.fullmatch(r"[0-9a-f]{40}", provenance.CANONICAL_COMMIT)
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          exported = json.loads(
+              (root / "EXPORT_PROVENANCE.json").read_text(encoding="utf-8")
+          )
+          assert provenance.CANONICAL_COMMIT == exported["canonical_commit"]
+          assert provenance.CANONICAL_REPOSITORY == exported["canonical_repository"]
+          PY
+      - name: Compile mandatory runtime and schema closure
+        run: >-
+          python -m compileall -q
+          apps/_cli.py
+          apps/edge_agent
+          apps/processor_worker
+          packages/database
+          packages/processing
+          packages/agent_contracts
+          demo/run_demo.py
+      - name: Prove fresh schema-v10 authority construction
+        run: |
+          python - <<'PY'
+          import sqlite3
+          import tempfile
+          from pathlib import Path
+
+          from packages.database.migrations import MIGRATIONS, migrate
+
+          with tempfile.TemporaryDirectory(prefix="processor-export-migration-") as temp:
+              database = Path(temp) / "authority.sqlite3"
+              result = migrate(database)
+              assert result.current_version == 10
+              assert max(item.version for item in MIGRATIONS) == 10
+              with sqlite3.connect(database) as connection:
+                  assert connection.execute(
+                      "SELECT max(version) FROM schema_migrations"
+                  ).fetchone() == (10,)
+          PY
+      - name: Prove mandatory worker gates without pilot installation
         run: |
           python -m pytest -q \
             tests/test_export_metadata.py \
+            tests/test_agent_contracts.py \
             tests/unit/test_processor_worker.py \
             tests/test_exported_integration.py
-      - name: Run standalone reference demo
-        run: python demo/run_demo.py
+          python demo/run_demo.py | tee /tmp/processor-worker-demo.json
+      - name: Opt in to the separate processor pilot distribution
+        run: python -m pip install -e './optional/processor-pilot'
+      - name: Prove opted-in installation exposes the pilot
+        run: |
+          cd /tmp
+          python - <<'PY'
+          import importlib.util
+          import shutil
+
+          assert importlib.util.find_spec("apps.processor_pilot") is not None
+          assert shutil.which("processor-pilot") is not None
+          PY
+      - name: Compile and test the opted-in read-only pilot
+        run: |
+          python -m compileall -q optional/processor-pilot/apps/processor_pilot demo/run_pilot_demo.py
+          python -m pytest -q \
+            tests/test_processor_pilot_contract.py \
+            tests/unit/test_processor_pilot.py
+          python demo/run_pilot_demo.py | tee /tmp/processor-pilot-demo.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          pilot = json.loads(
+              Path("/tmp/processor-pilot-demo.json").read_text(encoding="utf-8")
+          )
+          assert pilot["status"] == "pass"
+          assert pilot["proof_class"] == "standalone_read_only_processor_pilot"
+          assert pilot["model_provider_used"] is False
+          assert pilot["worker_invoked"] is False
+          assert pilot["mutation_performed"] is False
+          assert pilot["classification"] == "PROCESSOR_PREPARED_BACKLOG"
+          assert pilot["operation"] == "PROPOSE_PROCESSOR_CATCH_UP"
+          assert pilot["final_status"] == "read-only-complete"
+          PY

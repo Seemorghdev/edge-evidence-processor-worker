@@ -2,7 +2,7 @@
 
 Component: `processor-worker`
 Canonical repository: `Seemorghdev/edge-evidence-platform`
-Canonical commit: `a447a5aba94b239d9bb6682c930df16084f1d1af`
+Canonical commit: `b896509469ba520875b5b61d331baf4cb50213a4`
 Entry point: `apps.processor_worker.cli:main`
 
 ## Runtime canonical closure
@@ -21,6 +21,12 @@ Entry point: `apps.processor_worker.cli:main`
 - `apps/processor_worker/cli.py`
 - `apps/processor_worker/worker.py`
 - `packages/__init__.py`
+- `packages/agent_contracts/__init__.py`
+- `packages/agent_contracts/canonical.py`
+- `packages/agent_contracts/model.py`
+- `packages/agent_contracts/policy.py`
+- `packages/agent_contracts/processor.py`
+- `packages/agent_contracts/replication.py`
 - `packages/processing/__init__.py`
 - `packages/processing/fingerprint.py`
 
@@ -28,6 +34,8 @@ Entry point: `apps.processor_worker.cli:main`
 
 - `packages/database/__init__.py`
 - `packages/database/migrations.py`
+- `packages/database/replication_target_migration_v10.py`
+- `tests/unit/test_processor_pilot.py`
 - `tests/unit/test_processor_worker.py`
 
 ## External prerequisites

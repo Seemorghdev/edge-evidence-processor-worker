@@ -45,9 +45,7 @@ def test_provenance_covers_exact_generated_tree_and_hashes() -> None:
         relative = path.relative_to(ROOT)
         parts = relative.parts
         if any(
-            part == ".git"
-            or part == "__pycache__"
-            or part == ".pytest_cache"
+            part in {".git", "__pycache__", ".pytest_cache", "build", "dist"}
             or part.endswith(".egg-info")
             for part in parts
         ):
@@ -67,6 +65,22 @@ def test_provenance_covers_exact_generated_tree_and_hashes() -> None:
         if path != "EXPORT_PROVENANCE.json"
     }
     assert _tree_digest(files) == provenance["content_tree_sha256"]
+
+
+def test_processor_projection_identity_and_schema_closure_are_exact() -> None:
+    provenance = json.loads(PROVENANCE.read_text(encoding="utf-8"))
+    assert provenance["component"] == "processor-worker"
+    assert provenance["canonical_repository"] == "Seemorghdev/edge-evidence-platform"
+    assert provenance["entry_point"] == "apps.processor_worker.cli:main"
+    assert provenance["public_license"] == "MIT"
+    assert provenance["publication_authorized"] is True
+
+    projected = {item["output_path"] for item in provenance["projected_files"]}
+    assert "packages/database/migrations.py" in projected
+    assert "packages/database/replication_target_migration_v10.py" in projected
+    assert not any(
+        path.startswith(("deploy/", "infra/", "acceptance/")) for path in projected
+    )
 
 
 def test_build_backend_is_exact_and_runtime_dependency_free() -> None:
@@ -90,3 +104,13 @@ def test_mit_publication_metadata_and_license_are_exact() -> None:
     assert license_text.startswith("MIT License\n\nCopyright (c) 2026 Seemorgh\n")
     assert "Permission is hereby granted, free of charge" in license_text
     assert 'THE SOFTWARE IS PROVIDED "AS IS"' in license_text
+
+
+def test_readme_freezes_product_role_and_demo_proof_class() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "Project03 role" in readme
+    assert "MISSING" in readme
+    assert "PREPARED" in readme
+    assert "COMPLETE" in readme
+    assert "standalone_synthetic_processing" in readme
+    assert "schema version 10" in readme

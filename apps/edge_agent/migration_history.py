@@ -20,6 +20,7 @@ CANONICAL_HISTORY: tuple[tuple[int, str], ...] = (
     (7, "multi_source_occurrence_assertions"),
     (8, "enforce_occurrence_assertion_cycle"),
     (9, "verified_replication"),
+    (10, "provider_neutral_replication_targets"),
 )
 
 

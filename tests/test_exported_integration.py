@@ -11,10 +11,21 @@ import pytest
 
 from apps.edge_agent import finalize, verification
 from apps.processor_worker import worker
-from packages.database.migrations import migrate
+from packages.database.migrations import MIGRATIONS, migrate
 
 _START = "2026-08-11T10:00:00Z"
 _END = "2026-08-11T10:00:10Z"
+
+
+def test_fresh_export_database_reaches_schema_v10(tmp_path: Path) -> None:
+    database = tmp_path / "authority.sqlite3"
+    result = migrate(database)
+    assert result.current_version == 10
+    assert max(item.version for item in MIGRATIONS) == 10
+    with sqlite3.connect(database) as connection:
+        assert connection.execute(
+            "SELECT max(version) FROM schema_migrations"
+        ).fetchone() == (10,)
 
 
 def _hold_shared_lock(spool_root: str, ready, release) -> None:

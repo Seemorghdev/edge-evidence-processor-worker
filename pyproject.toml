@@ -20,7 +20,7 @@ processor-worker = "apps.processor_worker.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["apps*", "packages*"]
+include = ["apps", "apps.edge_agent*", "apps.processor_worker*", "packages*"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config"
